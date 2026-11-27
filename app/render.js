@@ -72,7 +72,6 @@ function dealCard(deal, rank) {
     '<span class="now"></span>' +
     '<span class="pct">-' + pct + '%</span>' +
     "</div>" +
-    '<div class="save-line">Hemat <b></b> dari harga biasa</div>' +
     '<span class="verdict ' + verdictClass(deal) + '">' + verdict + "</span>" +
     '<p class="evidence"></p>' +
     '<div class="proof">Dicek <b></b> · Sumber: <span></span></div>' +
@@ -82,7 +81,6 @@ function dealCard(deal, rank) {
   el.querySelector(".cat").textContent = deal.category;
   el.querySelector(".was").textContent = money(deal.was);
   el.querySelector(".now").textContent = money(deal.price);
-  el.querySelector(".save-line b").textContent = money(savedAmount(deal));
   el.querySelector(".evidence").textContent = deal.evidence;
   el.querySelector(".proof b").textContent = checkedLabel();
   el.querySelector(".proof span").textContent = shortSource(deal);
@@ -98,11 +96,12 @@ function duelCard(duel) {
   let rows = "";
   for (const p of duel.prices) {
     const pct = Math.round(((p.was - p.price) / p.was) * 100);
+    const pctLabel = pct >= 0 ? "-" + pct + "%" : "+" + -pct + "% di atas biasa";
     rows +=
       '<div class="duel-row' + (p.winner ? " winner" : "") + '">' +
       '<span class="duel-store">' + p.store + "</span>" +
       '<span class="duel-price">' + money(p.price) + "</span>" +
-      '<span class="duel-was">' + money(p.was) + " · -" + pct + "%</span>" +
+      '<span class="duel-was">' + money(p.was) + " · " + pctLabel + "</span>" +
       (p.winner ? '<span class="win-badge">MENANG</span>' : '<span class="win-badge empty"></span>') +
       '<a class="duel-link" href="' + p.url + '" target="_blank" rel="noopener">Lihat ↗</a>' +
       "</div>";
@@ -149,7 +148,8 @@ function applyFilters() {
   if (f.cat !== "all") chips.push("Kategori: " + f.cat);
   if (f.store !== "all") chips.push("Toko: " + f.store);
   if (f.disc !== "all") chips.push("Diskon ≥ " + f.disc + "%");
-  chips.push("Urut: " + sortSelect.options[sortSelect.selectedIndex].textContent);
+  const sortLabels = { score: "Skor Deal", discount: "Diskon terbesar", price: "Harga termurah", save: "Hemat terbesar" };
+  chips.push("Urut: " + sortLabels[f.sort]);
   activeFilters.textContent = "Filter aktif: " + chips.join(" · ");
 }
 

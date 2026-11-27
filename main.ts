@@ -35,7 +35,9 @@ if (existsSync(join(here, 'screenshots'))) {
 // Batas yang sama dengan yang dipakai scorer: paling banyak 4 screenshot,
 // masing-masing paling banyak 256 KiB; app/ paling banyak 993 entri dan
 // 16 MiB. buildDossier menolak bila ada yang lewat, jadi pelanggaran akan
-// ketahuan di sini sebelum entri dikirim.
+// ketahuan di sini sebelum entri dikirim. Kedua jalan program ini harus
+// menulis byte yang sama (dossier.json deterministik) — bila tidak, ada
+// yang tidak beres di data atau di jam sistem.
 writeFileSync(
   join(out, 'dossier.json'),
   buildDossier(out, {

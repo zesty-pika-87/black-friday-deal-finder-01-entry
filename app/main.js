@@ -20,6 +20,6 @@ document.getElementById("stat-avg").textContent = avgPct + "%";
 document.getElementById("stat-best").textContent = best.title + " — Skor " + dealScore(best);
 document.getElementById("stat-newlow").textContent = newLows + " harga terendah baru";
 document.getElementById("checked-line").textContent =
-  "Semua harga dibaca dari roundup bereputasi pada 27 Nov 2026, 15:45 WITA (07:45 UTC). Diskon dihitung ulang dari kedua harga.";
+  "Dicek 27 Nov 2026, 15:45 WITA · diskon dihitung ulang.";
 
 initBoard();
