@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papan Skor Deal — Black Friday 2026</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>PAPAN <span class="gold">SKOR DEAL</span></h1>
+  <p class="sub">Black Friday 2026 — semua deal diurutkan berdasarkan Skor Deal, bukan toko atau abjad.</p>
+</header>
+<div class="stats">
+  <span><b id="stat-deals">–</b> deal terverifikasi</span>
+  <span>Total hemat <b id="stat-saved">–</b></span>
+  <span>Rata-rata diskon <b id="stat-avg">–</b></span>
+  <span class="best" id="stat-best">–</span>
+  <span id="stat-newlow">–</span>
+  <span id="checked-line">–</span>
+</div>
+
+<div class="filters">
+  <input id="search" type="search" placeholder="Cari produk atau toko… (mis. AirPods, TV, Lego)" aria-label="Cari deal">
+  <select id="category" aria-label="Filter kategori">
+    <option value="all">Semua kategori</option>
+  </select>
+  <select id="store" aria-label="Filter toko">
+    <option value="all">Semua toko</option>
+  </select>
+  <select id="discount" aria-label="Filter diskon">
+    <option value="all">Semua diskon</option>
+    <option value="20">Diskon ≥ 20%</option>
+    <option value="35">Diskon ≥ 35%</option>
+    <option value="50">Diskon ≥ 50%</option>
+  </select>
+  <select id="sort" aria-label="Urutan">
+    <option value="score">Urut: Skor Deal</option>
+    <option value="discount">Urut: Diskon terbesar</option>
+    <option value="price">Urut: Harga termurah</option>
+    <option value="save">Urut: Hemat terbesar</option>
+  </select>
+</div>
+<div id="active-filters">Filter aktif: Urut: Skor Deal</div>
+<div id="count-line">Memuat deal…</div>
+
+<main id="board" aria-label="Papan deal"></main>
+
+<section class="duels">
+  <h2>DUEL <span class="gold">TOKO</span></h2>
+  <p class="section-sub">Produk yang sama dibandingkan di 2–3 toko berdampingan. Toko termurah yang harganya real diberi lencana MENANG; bila semua sama, ditulis seri — bukan dipaksakan ada pemenang.</p>
+  <div id="duel-board"></div>
+</section>
+
+<section class="method">
+  <h2>CARA <span class="gold">CEK</span></h2>
+  <p class="section-sub">Tidak ada harga yang dikarang. Setiap angka di papan ini bisa dilacak ke sumbernya.</p>
+  <div class="method-grid">
+    <div class="method-card">
+      <h3>1. Harga Jejak</h3>
+      <p>Tiap kartu menunjukkan jejak harga: harga biasa → harga sale sekarang, plus waktu cek dan sumber bernama. Diskon dihitung ulang dari kedua harga, jadi tidak pernah salah ketik.</p>
+      <p><b>Rumus Skor Deal:</b> <code>diskon% + 10 (menang duel) + 8 (harga terendah baru) + 4 (diskon ≥ 50%)</code>, maks. 99.</p>
+    </div>
+    <div class="method-card">
+      <h3>2. Verdik jujur</h3>
+      <ul>
+        <li><b>HARGA TERENDAH BARU</b> — sumber menyebut harga terendah yang pernah tercatat.</li>
+        <li><b>HARGA KUAT</b> — diskon ≥ 35% dari harga biasa yang wajar.</li>
+        <li><b>PROMO BIASA</b> — diskon rutin, layak tapi bukan titik terendah.</li>
+        <li><b>HARGA NAIK DULU</b> — patokan “was” bermasalah atau diskon terlalu tipis; ditandai, bukan dipuji.</li>
+      </ul>
+    </div>
+    <div class="method-card">
+      <h3>3. Sumber (dibaca 27 Nov 2026)</h3>
+      <ul>
+        <li>The Verge — The best Black Friday deals we’ve already found (24 Nov 2026)</li>
+        <li>Wirecutter — We Found the Very Best Black Friday Deals (26 Nov 2026)</li>
+        <li>Tom’s Guide — 30 Black Friday deals under $30 (23 Nov 2026)</li>
+        <li>Yahoo Shopping — Best Black Friday deals live blog (22 Nov 2026)</li>
+      </ul>
+      <p>Harga dapat berubah dan stok bisa habis — cek ulang di toko sebelum membeli.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Papan Skor Deal — Black Friday 2026. Harga dalam USD seperti yang tercantum di sumber pada 27 Nov 2026, 15:45 WITA (07:45 UTC). Tautan mengarah ke toko; situs ini tidak menjual apa pun dan tidak memuat apa pun dari jaringan.
+</footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
